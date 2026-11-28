@@ -58,7 +58,7 @@
             "pages": [
               "offertes/overzicht",
               "offertes/aanmaken",
-              "offertes/sjablonen",
+              "offertes/templates",
               "offertes/accepteren",
               "offertes/omzetten-naar-factuur"
             ]
@@ -152,6 +152,12 @@
       }
     ]
   },
+  "redirects": [
+    {
+      "source": "/offertes/sjablonen",
+      "destination": "/offertes/templates"
+    }
+  ],
   "navbar": {
     "links": [
       {
