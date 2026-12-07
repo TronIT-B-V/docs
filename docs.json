@@ -50,7 +50,8 @@
               "facturen/g-rekening",
               "facturen/e-facturatie",
               "facturen/bulkacties",
-              "facturen/import-export"
+              "facturen/import-export",
+              "facturen/verkoopfacturen-scannen"
             ]
           },
           {
