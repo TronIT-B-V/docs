@@ -51,6 +51,8 @@ Gebruik je de boekhoudmodule, dan koppelt TRONVoice na de import alleen facturen
 
 Elke transactie in het bestand moet je eigen rekeningnummer hebben (het veld `:25:` in het afschrift). Ontbreekt dat, dan weigert TRONVoice het bestand en wordt er niets geïmporteerd. Exporteer het afschrift dan opnieuw bij je bank.
 
+Vallen er transacties in een jaar waarvan het jaarrekeningdossier in review staat of akkoord is, dan worden ze wel geïmporteerd, maar krijg je een waarschuwing met het jaar. De cijfers die je accountant heeft nagekeken veranderen dan, en je accountant ziet dat in het dossier. Via een AI-koppeling worden zulke transacties overgeslagen.
+
 Elke import komt in het logboek van de boekhouding, met wie importeerde, de rekening, de periode en de aantallen.
 
 ---
@@ -84,7 +86,7 @@ De controle kijkt altijd in de administratie die je bij de import kiest, ook als
 
 ## Importeren via de API
 
-Je kunt een MT940-bestand ook via de TRONVoice API importeren, bijvoorbeeld vanuit een script dat je afschriften per administratie inleest. Je API-sleutel heeft daarvoor het recht **Banktransacties schrijven** nodig. Stuur het bestand naar `POST /bank-transactions/import`. Met `dry_run` zie je eerst wat er geïmporteerd en wat er als dubbel overgeslagen zou worden, zonder dat er iets wordt opgeslagen. Het antwoord bevat een `bestand_sha256`. Stuur die mee bij de echte import, dan weigert TRONVoice de import als het bestand intussen anders is. De dubbele-transactiecontrole en het automatisch koppelen werken hetzelfde als bij een import in de app. Heeft de eigenaar van de API-sleutel het recht **Boeken** niet (met de boekhoudmodule aan), dan worden de transacties ongekoppeld opgeslagen en staat het aantal in `niet_gekoppeld_zonder_recht`. Alle details staan in de API-documentatie op `/api/docs` in de app.
+Je kunt een MT940-bestand ook via de TRONVoice API importeren, bijvoorbeeld vanuit een script dat je afschriften per administratie inleest. Je API-sleutel heeft daarvoor het recht **Banktransacties schrijven** nodig. Stuur het bestand naar `POST /bank-transactions/import`. Met `dry_run` zie je eerst wat er geïmporteerd en wat er als dubbel overgeslagen zou worden, zonder dat er iets wordt opgeslagen. Het antwoord bevat een `bestand_sha256`. Stuur die mee bij de echte import, dan weigert TRONVoice de import als het bestand intussen anders is. De dubbele-transactiecontrole en het automatisch koppelen werken hetzelfde als bij een import in de app. Heeft de eigenaar van de API-sleutel het recht **Boeken** niet (met de boekhoudmodule aan), dan worden de transacties ongekoppeld opgeslagen en staat het aantal in `niet_gekoppeld_zonder_recht`. Transacties in een jaar waarvan het jaarrekeningdossier in review staat of akkoord is, worden geïmporteerd en geteld in `in_vastgezet_jaar`, met de jaren in `vastgezette_jaren` en een uitleg in `message`. Alle details staan in de API-documentatie op `/api/docs` in de app.
 
 ## Importeren via een AI-koppeling
 
