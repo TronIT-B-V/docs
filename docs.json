@@ -100,7 +100,8 @@
             "group": "Boekhouding",
             "pages": [
               "boekhouding/instellen-en-importeren",
-              "boekhouding/btw-aangifte"
+              "boekhouding/btw-aangifte",
+              "boekhouding/huisstijl-pdfs"
             ]
           },
           {
