@@ -97,6 +97,12 @@
             ]
           },
           {
+            "group": "Boekhouding",
+            "pages": [
+              "boekhouding/btw-aangifte"
+            ]
+          },
+          {
             "group": "Rit- & urenregistratie",
             "pages": [
               "registratie/overzicht",
