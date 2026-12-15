@@ -1,0 +1,84 @@
+---
+title: "Boekhouding instellen en importeren"
+description: "Zet de boekhoudmodule aan, voer je beginbalans in of importeer hem, lees een auditfile (XAF) in en draai een import terug."
+---
+
+Met de module Boekhouding boekt TRONVoice je verkoopfacturen, inkoopfacturen, betalingen en bankregels automatisch in een dubbele boekhouding. Je zet de module aan onder **Instellingen → Boekhouding**. Daarna lees je onder **Instellingen → Boekhouding → Importeren** je beginbalans en eventueel een auditfile uit je vorige pakket in.
+
+---
+
+## Boekhouding aanzetten
+
+Hiervoor heb je het recht **Boekhouding instellen** nodig. Eigenaren en beheerders hebben dat altijd.
+
+<Steps>
+  <Step title="Vul de gegevens in">
+    Kies de **Rechtsvorm** en de datum bij **Boeken vanaf**. Meestal is dat 1 januari van het boekjaar. Kies ook of je aan EU-klanten zonder btw diensten of goederen levert.
+  </Step>
+  <Step title="Bekijk eventueel een proefboeking">
+    Met **Proefboeking bekijken** zie je wat TRONVoice zou boeken. Er wordt dan nog niets opgeslagen.
+  </Step>
+  <Step title="Klik op Boekhouding aanzetten">
+    TRONVoice laat eerst zien wat er gebeurt als de module aangaat.
+  </Step>
+  <Step title="Bevestig">
+    Vink aan dat je begrijpt wat er gebeurt en bevestig met je wachtwoord. Heb je je wachtwoord in de afgelopen 15 minuten al bevestigd, dan is dat niet nodig. Klik daarna opnieuw op **Boekhouding aanzetten**.
+  </Step>
+</Steps>
+
+Dit gebeurt als je de boekhouding aanzet:
+
+- TRONVoice boekt alles vanaf de startdatum. Bestaande verkoopfacturen, inkoopfacturen, betalingen en bankregels vanaf die datum worden op de achtergrond geboekt.
+- Heb je een boekhoudpakket gekoppeld dat ook boekt (Minox, Exact Online, e-Boekhouden of Jortt), dan kies je eerst welk pakket leidend is. Kies je TRONVoice, dan stopt die koppeling met boeken. Het pakket krijgt dan geen facturen, inkoopfacturen en betalingen meer.
+- De startdatum is daarna lastig te wijzigen. Een latere datum haalt wat al geboekt is niet weg.
+
+<Note>
+  Pas je na de bevestiging de rechtsvorm, de startdatum of een andere keuze aan, dan moet je opnieuw bevestigen.
+</Note>
+
+---
+
+## Beginbalans
+
+De beginbalans zijn de saldi van je balansrekeningen op de startdatum. Je voert hem op een van deze manieren in:
+
+- **Handmatig**: onder **Importeren** kies je bij Beginbalans voor **Handmatig invoeren**. Vul per balansrekening het saldo in. Boeken kan als debet en credit gelijk zijn.
+- **Uit een CSV**: importeer een bestand met per regel een rekening en het saldo.
+- **Uit een auditfile (XAF)**: kies bij het importeren **Alleen beginbalans**. De eindbalans van het bestand wordt dan de beginbalans van de dag erna.
+
+Elk jaar heeft één beginbalans. Je voert hem één keer zelf in. Daarna maakt TRONVoice de beginbalans van het volgende jaar bij de jaarafsluiting.
+
+### Er staat al een beginbalans in dat jaar
+
+Staat er in dat jaar al een beginbalans, dan boekt TRONVoice geen tweede. Het maakt niet uit of die zelf is ingevoerd, uit een CSV of auditfile komt of uit de jaarafsluiting. Je ziet een melding met een link naar de beginbalans die er al staat:
+
+- Komt die uit een import, dan staat hij onder **Eerdere imports**. Daar draai je hem terug. Een handmatig ingevoerde beginbalans kun je ook aanpassen bij **Handmatig invoeren**: de vorige wordt dan in één keer vervangen.
+- Komt die uit de jaarafsluiting, dan heropen je het vorige jaar onder **Boekhouding → Jaarafsluiting** als hij anders moet.
+
+Openstaande posten tellen niet als beginbalans. Die importeer je na de beginbalans om het saldo debiteuren en crediteuren per factuur te verdelen.
+
+---
+
+## Auditfile (XAF) inlezen
+
+Stap je over vanuit een ander pakket, zoals Minox, dan kun je een auditfile (XAF) inlezen. Kies bij **Importeren** voor de XAF-auditfile en upload het bestand. TRONVoice stelt voor hoe de rekeningen uit het bestand op je rekeningschema passen. Je controleert de koppeling, kiest wat je inleest (alles, alleen de beginbalans of alleen het rekeningschema) en bekijkt de voorvertoning voordat je boekt.
+
+### Twee keer dezelfde periode
+
+Is er al een auditfile geboekt over (een deel van) dezelfde periode, dan kun je een tweede wel uploaden en bekijken, maar niet boeken. Anders komt alles dubbel in je boekhouding. De voorvertoning noemt de eerdere import, met een link. Draai die eerst terug onder **Eerdere imports** als je de nieuwe wilt boeken.
+
+Een auditfile met **Alleen rekeningschema** boekt niets en kun je altijd inlezen.
+
+---
+
+## Een import terugdraaien
+
+Elke import wordt als batch geboekt. Onder **Eerdere imports** draai je een batch in zijn geheel terug, zolang het boekjaar open is. Alle posten van de batch worden dan gestorneerd.
+
+Grootboekrekeningen, klanten en crediteuren die de import heeft aangemaakt, blijven staan. Die kunnen inmiddels gebruikt zijn. De bevestiging bij terugdraaien noemt hoeveel het er zijn. Gebruik je ze niet, dan kun je ze daarna zelf verwijderen.
+
+---
+
+## Via een AI-koppeling
+
+Een AI-assistent kan met het recht **Beginbalans inlezen** ook een beginbalans boeken of een auditfile klaarzetten. Daarvoor gelden dezelfde regels. Zie [AI-koppelingen](/integraties/ai-koppelingen#beginbalans-en-auditfile-inlezen).
