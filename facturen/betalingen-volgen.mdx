@@ -29,7 +29,7 @@ Concept → Verzonden → Betaald
 
 ## Een factuur als betaald markeren
 
-Ontvang je een betaling buiten een automatisch kanaal om, bijvoorbeeld een bankoverschrijving die je zelf hebt opgemerkt, dan kun je de factuur als betaald markeren.
+Ontvang je een betaling buiten een automatisch kanaal om, bijvoorbeeld een bankoverschrijving die je zelf hebt opgemerkt, contant geld of geld op je privérekening, dan kun je de factuur als betaald markeren.
 
 <Steps>
   <Step title="Open de factuur">
@@ -38,20 +38,54 @@ Ontvang je een betaling buiten een automatisch kanaal om, bijvoorbeeld een banko
   <Step title="Markeer als betaald">
     Klik op **Markeer als betaald**. Er verschijnt een venster.
   </Step>
+  <Step title="Kies hoe er is betaald">
+    Kies onder **Hoe is betaald?**:
+    - **Zakelijke bankrekening**: het geld staat op je zakelijke rekening. De banktransactie koppel je later aan de factuur.
+    - **Contant ontvangen**: de klant heeft contant betaald.
+    - **Privé ontvangen**: het geld kwam binnen op je privérekening, of bij een bv op die van de directeur-grootaandeelhouder (dga). Deze keuze zie je niet bij een stichting of vereniging.
+  </Step>
   <Step title="Stel de betaalgegevens in">
     Stel eventueel in:
     - **Betaald op**: standaard vandaag als je dit leeg laat.
     - **Betaalreferentie**: een vrij invulveld, bijvoorbeeld een regelnummer van het bankafschrift.
   </Step>
   <Step title="Bevestig">
-    Bevestig het venster. De status verandert in **Betaald**, de betaalmethode wordt vastgelegd als **Handmatig** en de wijziging wordt opgenomen in het activiteitenlogboek van de factuur.
+    Bevestig het venster. De status verandert in **Betaald**, de betaalwijze wordt vastgelegd en de wijziging wordt opgenomen in het activiteitenlogboek van de factuur.
   </Step>
 </Steps>
+
+### Wat er in de boekhouding gebeurt
+
+Staat de boekhoudmodule aan, dan boekt TRONVoice de betaling meteen op de betaaldatum. De betaalwijze bepaalt waar:
+
+| Betaalwijze | Boeking |
+|---|---|
+| **Zakelijke bankrekening** | Kruisposten aan debiteuren, in het dagboek Kruisposten. Zodra je de banktransactie koppelt, valt Kruisposten weer weg. |
+| **Contant ontvangen** | Kas aan debiteuren, in het dagboek Kas. |
+| **Privé ontvangen** | Privé-opnamen aan debiteuren (eenmanszaak, vof) of Rekening-courant dga aan debiteuren (bv), in het memoriaal. |
+
+Na het opslaan zie je in de melding en bij **Deze factuur is betaald** waar de betaling is geboekt, bijvoorbeeld "Geboekt op 1700 Rekening-courant DGA, memoriaal MEM2026-0001". Klik erop om de boeking in het grootboek te openen. Wordt er niets geboekt, dan staat daar waarom. Bijvoorbeeld omdat de betaaldatum vóór de startdatum van je boekhouding ligt, of omdat de factuur al via de bank is betaald.
+
+Een factuur van vóór de startdatum van je boekhouding staat als openstaande debiteur in je beginbalans. Zet je die na de startdatum op betaald (zakelijke bankrekening, contant of privé), dan boekt TRONVoice de betaling ook. Zo staat de debiteur niet langer open.
+
+### Betaalwijze wijzigen
+
+Toch contant of privé ontvangen in plaats van op de bank? Open de betaalde factuur en klik op **Betaalwijze wijzigen**. Kies de juiste betaalwijze en klik op **Opslaan**. De factuur blijft betaald. TRONVoice vervangt de oude boeking door een boeking op de juiste rekening, dus je hoeft niets meer met de hand te boeken.
+
+Dit kan alleen bij een betaling die je zelf hebt vastgelegd. Is de factuur betaald via een gekoppelde banktransactie, iDEAL of een boekhoudkoppeling, dan zie je deze knop niet.
+
+### Factuur is al betaald bij het aanmaken
+
+Maak je een factuur voor iets dat al is betaald, vink dan bij het aanmaken **Factuur is al betaald** aan. Vul **Betaald op** in en kies onder **Hoe is betaald?** de betaalwijze. Zodra je de factuur verstuurt, staat hij op **Betaald** en boekt TRONVoice de betaling zoals hierboven.
+
+<Note>
+Met de boekhoudmodule aan heb je voor al deze handelingen het recht **Boeken** nodig. Ligt de betaling in een afgesloten boekjaar of een ingediende btw-periode, dan kun je de betaalwijze niet meer wijzigen.
+</Note>
 
 Heeft je administratie betaalbevestigingsmails ingeschakeld, dan verstuurt TRONVoice een bevestiging naar de klant wanneer de factuur als betaald wordt gemarkeerd.
 
 <Tip>
-Verkeerde factuur als betaald gemarkeerd? Open hem en zet de status terug naar **Verzonden**. TRONVoice wist de betaaldatum, betaalmethode en referentie, zodat de factuur weer openstaat.
+Verkeerde factuur als betaald gemarkeerd? Open hem en klik op **Betaling ongedaan maken**. TRONVoice wist de betaaldatum, betaalwijze en referentie, en haalt de boeking van de betaling weg. De factuur staat dan weer open.
 </Tip>
 
 ## Hoe betalingen aan banktransacties worden gekoppeld
