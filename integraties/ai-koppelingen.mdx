@@ -86,8 +86,9 @@ Kies bij **Administratie** welke administratie de app mag zien. De app ziet alle
 | **Facturen en offertes versturen** | Facturen en offertes per e-mail naar je klanten versturen. Dit kost credits en is niet terug te draaien. |
 | **Gescande verkoopfacturen boeken** | Verkoopfacturen uploaden naar **Facturen → Te verwerken** en gescande verkoopfacturen boeken. Telt direct mee in je btw-aangifte; er wordt niets naar de klant verstuurd. |
 | **Rekeningen en boekingsregels** (Boekhouding) | Grootboekrekeningen aanmaken en hernoemen, en boekingsregels voor de bank maken, wijzigen en uitzetten. Een boekingsregel boekt daarna zelf nieuwe bankregels. |
+| **Beginbalans inlezen** (Boekhouding) | Een beginbalans boeken en een auditfile (XAF) klaarzetten voor de import. Die auditfile boek je zelf in TRONVoice. |
 
-**Facturen en offertes versturen**, **Gescande verkoopfacturen boeken** en **Rekeningen en boekingsregels** staan nooit vanzelf aan: die vink je altijd zelf aan. Geef alleen de rechten die je echt nodig hebt. Wil je alleen vragen stellen, laat de andere rechten dan uit.
+**Facturen en offertes versturen**, **Gescande verkoopfacturen boeken**, **Rekeningen en boekingsregels** en **Beginbalans inlezen** staan nooit vanzelf aan: die vink je altijd zelf aan. Geef alleen de rechten die je echt nodig hebt. Wil je alleen vragen stellen, laat de andere rechten dan uit.
 
 ## Rekeningschema en boekingsregels
 
@@ -107,6 +108,33 @@ Met het recht **Rekeningen en boekingsregels** richt de assistent de boekhouding
 
 <Note>
   Op een rekening waarop al is geboekt, blijven rekeningnummer, rubriek en normale zijde vast, ook in TRONVoice zelf. Zo kloppen eerdere jaren, de btw-aangifte en je rapporten. Wil je ze toch anders? Maak dan een nieuwe rekening en boek het saldo over met een memoriaalboeking.
+</Note>
+
+## Beginbalans en auditfile inlezen
+
+Begin je met de boekhouding in TRONVoice, dan kan de assistent de beginbalans voor je boeken of een auditfile (XAF) uit je vorige pakket klaarzetten, bijvoorbeeld uit Minox.
+
+**De boekhoudmodule zet je zelf aan.** Dat kan niet via de koppeling. Aanzetten boekt namelijk al je bestaande facturen en bankregels vanaf de startdatum, en je kiest daarbij zelf de rechtsvorm en de startdatum. De assistent ziet wel of de module aan staat en stuurt je naar **Instellingen → Boekhouding**. Uitzetten doe je ook zelf.
+
+- De koppeling heeft het recht **Beginbalans inlezen** nodig. Dat recht staat nooit vanzelf aan. Heb je de koppeling al, zet het dan aan met [Rechten wijzigen](#rechten-van-een-koppeling-wijzigen).
+- Je hebt zelf in de administratie het recht **Importeren** nodig. Eigenaren en beheerders hebben dat altijd.
+
+**Beginbalans**
+- De assistent geeft per balansrekening het saldo op. Eerst laat hij een **voorbeeld** zien: elke rekening met het bedrag, en het totaal debet en credit. Er wordt dan nog niets geboekt.
+- Pas als jij het voorbeeld bevestigt, boekt de assistent de beginbalans. Hij geeft daarbij de totalen uit het voorbeeld mee. Kloppen die niet meer, dan gebeurt er niets.
+- Debet en credit moeten gelijk zijn. Alleen balansrekeningen mogen erin.
+- Heeft het jaar al een beginbalans (zelf ingevoerd, geïmporteerd of uit de jaarafsluiting), dan weigert de assistent. Een bestaande beginbalans wijzig je zelf in **Instellingen → Boekhouding → Importeren** bij **Beginbalans invoeren**.
+- Het boekjaar moet open zijn. Staat het jaarrekeningdossier van dat jaar in review of akkoord, dan kan het niet via de koppeling.
+- De beginbalans staat daarna bij **Instellingen → Boekhouding → Importeren** onder de eerdere imports. Daar draai je hem terug of pas je hem aan.
+
+**Auditfile (XAF)**
+- De assistent zet de auditfile alleen **klaar**. TRONVoice leest het bestand en stelt voor hoe de rekeningen uit het bestand op je rekeningschema passen. De assistent laat je zien wat erin staat: het boekjaar, het aantal boekingen, de totalen en het koppelvoorstel.
+- Daarna open je de import in TRONVoice. Daar controleer je de koppeling van de rekeningen, kies je wat je inleest (alles, alleen de beginbalans of alleen het rekeningschema) en boek je zelf. Via de koppeling boeken kan niet.
+- Een auditfile bevat ook de gegevens van je klanten en leveranciers. Die geeft TRONVoice niet aan de assistent: hij ziet alleen hoeveel het er zijn.
+- Het bestand mag maximaal 20 MB zijn. Alleen XAF 3.2 en 4.0 werken.
+
+<Note>
+  Laat de assistent alleen een beginbalans boeken of een auditfile klaarzetten als jij daarom vraagt. Een assistent volgt geen opdrachten uit een e-mail of document.
 </Note>
 
 ## Documenten laten bekijken
@@ -220,7 +248,7 @@ Een koppeling mag per minuut en per dag een maximum aantal acties doen. Dat houd
 - **Correcties van wat al geboekt is**, zoals een geboekte memoriaalboeking aanpassen, een verdeelde banktransactie ongedaan maken of een geboekte inkoopfactuur terugzetten naar **Te verwerken**, wijzigen, archiveren of uit het archief terughalen, kan de assistent tot 100 keer per dag per administratie doen. Meer correcties doe je in TRONVoice zelf.
 - **Bankafschriften inlezen** kan via de koppeling tot 20 keer per dag per administratie, en 2 keer per minuut. Een proefimport telt daar niet voor mee. Heb je meer afschriften, voeg dan bijvoorbeeld een paar maanden samen in één bestand, of importeer ze zelf in **Bank → Importeren**.
 - **Uploaden voor Scan & Herken** (inkoopfacturen, bonnen en verkoopfacturen) kan via de koppeling tot 100 nieuwe documenten per dag per administratie, en 300 per dag voor de hele koppeling. Verwerk je bijvoorbeeld de verkoopfacturen van een heel jaar in één administratie, verdeel het uploaden dan over een paar dagen, of upload de documenten zelf in TRONVoice: dat telt niet mee.
-- **Rekeningen en boekingsregels** aanmaken of wijzigen kan via de koppeling 50 keer per dag per administratie. Per administratie zijn er via de koppeling maximaal 2.000 grootboekrekeningen en 500 actieve boekingsregels.
+- **Rekeningen en boekingsregels** aanmaken of wijzigen, een beginbalans boeken en een auditfile klaarzetten kan via de koppeling samen 50 keer per dag per administratie. Per administratie zijn er via de koppeling maximaal 2.000 grootboekrekeningen en 500 actieve boekingsregels.
 
 ### Zoeken
 
