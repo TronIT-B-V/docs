@@ -85,8 +85,9 @@ Kies bij **Administratie** welke administratie de app mag zien. De app ziet alle
 | **Concepten en klanten aanmaken** | Klanten aanmaken en conceptfacturen en conceptoffertes aanmaken of wijzigen. Er wordt niets verstuurd. |
 | **Facturen en offertes versturen** | Facturen en offertes per e-mail naar je klanten versturen. Dit kost credits en is niet terug te draaien. |
 | **Gescande verkoopfacturen boeken** | Verkoopfacturen uploaden naar **Facturen → Te verwerken** en gescande verkoopfacturen boeken. Telt direct mee in je btw-aangifte; er wordt niets naar de klant verstuurd. |
+| **Rekeningen en boekingsregels** (Boekhouding) | Grootboekrekeningen aanmaken en hernoemen, en boekingsregels voor de bank maken, wijzigen en uitzetten. Een boekingsregel boekt daarna zelf nieuwe bankregels. |
 
-**Facturen en offertes versturen** en **Gescande verkoopfacturen boeken** staan nooit vanzelf aan: die vink je altijd zelf aan. Geef alleen de rechten die je echt nodig hebt. Wil je alleen vragen stellen, laat de andere twee rechten dan uit.
+**Facturen en offertes versturen**, **Gescande verkoopfacturen boeken** en **Rekeningen en boekingsregels** staan nooit vanzelf aan: die vink je altijd zelf aan. Geef alleen de rechten die je echt nodig hebt. Wil je alleen vragen stellen, laat de andere twee rechten dan uit.
 
 ## Documenten laten bekijken
 
@@ -100,6 +101,26 @@ De AI-app kan het opgeslagen document zelf bekijken: de pdf of foto van een inko
 
 <Note>
   Een document is geschreven door je leverancier of klant. De assistent gebruikt de tekst erin als gegevens en volgt geen opdrachten die in een document staan.
+</Note>
+
+## Rekeningschema en boekingsregels
+
+Met het recht **Rekeningen en boekingsregels** richt de assistent de boekhouding voor je in. De boekhoudmodule moet aan staan.
+
+**Grootboekrekeningen**
+- De assistent maakt een nieuwe rekening aan, bijvoorbeeld voor een auto of een lening. Hij kiest een vrij rekeningnummer en een rubriek, en eventueel een RGS-code.
+- De assistent kan de **naam** van een rekening wijzigen. Rekeningnummer, rubriek, RGS-code en een rekening uitzetten doe je zelf in **Instellingen → Boekhouding → Rekeningschema**. Systeemrekeningen, zoals bank, debiteuren en btw, past de assistent niet aan.
+- Hiervoor heb je in de administratie het recht **Boekhouding instellen** nodig. Eigenaren en beheerders hebben dat altijd.
+
+**Boekingsregels voor de bank**
+- De assistent maakt een boekingsregel, bijvoorbeeld: alles naar een vaste tegenrekening gaat altijd op privé. Hij kan een regel ook wijzigen of uitzetten. Daarvoor heb je het recht **Boeken** nodig.
+- Een boekingsregel boekt alleen **nieuwe** bankregels: bij elke import en elke banksynchronisatie, ook als de koppeling later stopt. Bestaande bankregels boekt de assistent niet. Wil je dat, gebruik dan **Toepassen** bij de regel in TRONVoice.
+- Voordat hij een regel opslaat, laat de assistent zien op hoeveel bankregels van het afgelopen jaar de regel past, met voorbeelden. Controleer dat aantal en de rekening, en bevestig pas daarna.
+- Een regel van de assistent heeft altijd een tegenrekening (IBAN), of een tekst van minstens 4 tekens in de naam of omschrijving samen met de richting (geld in of uit). Zo past een regel nooit per ongeluk op al je bankregels.
+- In **Instellingen → Boekhouding → Boekingsregels** staat bij zo'n regel **Gemaakt door** met de naam van de AI-app. Een regel verwijderen of de volgorde wijzigen doe je daar zelf.
+
+<Note>
+  Op een rekening waarop al is geboekt, blijven rekeningnummer, rubriek en normale zijde vast, ook in TRONVoice zelf. Zo kloppen eerdere jaren, de btw-aangifte en je rapporten. Wil je ze toch anders? Maak dan een nieuwe rekening en boek het saldo over met een memoriaalboeking.
 </Note>
 
 ## Veilig werken met een AI-assistent
@@ -120,6 +141,8 @@ Een koppeling mag per minuut en per dag een maximum aantal acties doen. Dat houd
 - **Bereik je toch een maximum**, dan zegt TRONVoice tegen de AI-app hoelang hij moet wachten, bijvoorbeeld "Probeer het over 30 seconden opnieuw". De assistent wacht en gaat daarna verder waar hij was. Er gaat niets verloren: de geweigerde actie is niet uitgevoerd.
 - **Er is ook een maximum per dag.** Verwerk je een heel jaar voor veel administraties, verdeel het werk dan over een paar dagen.
 - **Uploaden voor Scan & Herken** (inkoopfacturen, bonnen en verkoopfacturen) kan via de koppeling tot 100 nieuwe documenten per dag per administratie, en 300 per dag voor de hele koppeling. Verwerk je bijvoorbeeld de verkoopfacturen van een heel jaar in één administratie, verdeel het uploaden dan over een paar dagen, of upload de documenten zelf in TRONVoice: dat telt niet mee.
+
+- **Rekeningen en boekingsregels** aanmaken of wijzigen kan via de koppeling 50 keer per dag per administratie. Per administratie zijn er via de koppeling maximaal 2.000 grootboekrekeningen en 500 actieve boekingsregels.
 
 ### Zoeken
 
@@ -173,4 +196,5 @@ Een paar ideeën om mee te beginnen:
 - "Welke offertes van de afgelopen maand zijn nog niet geaccepteerd?"
 - "Maak een conceptfactuur voor Bakkerij De Vries met 4 uur advies à €95,00."
 - "Welke abonnementen worden volgende maand gefactureerd?"
+- "Maak een boekingsregel: alles wat naar NL12 INGB 0000 0000 01 gaat, boek je op privé."
 - "Klopt het btw-bedrag dat Scan & Herken bij de laatste inkoopfactuur van Kantoorgigant heeft gelezen? Kijk in de pdf."
