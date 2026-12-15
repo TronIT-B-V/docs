@@ -45,6 +45,12 @@ Log in op het internetbankieren van je bank en exporteer een afschrift in **MT94
 
 Na de import kom je op het scherm **Banktransacties**, gefilterd op de administratie waarin je hebt geïmporteerd.
 
+Staat er in het bestand een rekeningnummer dat nog niet in deze administratie voorkwam, dan krijg je een waarschuwing. Controleer dan of het afschrift echt bij deze administratie hoort. Is dat niet zo, verwijder de import dan (zie [Een importbatch verwijderen](#een-importbatch-verwijderen)). Bij je allereerste import krijg je deze waarschuwing niet.
+
+Gebruik je de boekhoudmodule, dan boeken je boekingsregels na de import alleen als jij het recht **Boeken** hebt in deze administratie. Zonder dat recht blijven de transacties open staan.
+
+Elke import komt in het logboek van de boekhouding, met wie importeerde, de rekening, de periode en de aantallen.
+
 ---
 
 ## Wat er wordt geïmporteerd
@@ -78,6 +84,10 @@ De controle kijkt altijd in de administratie die je bij de import kiest, ook als
 
 Je kunt een MT940-bestand ook via de TRONVoice API importeren, bijvoorbeeld vanuit een script dat je afschriften per administratie inleest. Je API-sleutel heeft daarvoor het recht **Banktransacties schrijven** nodig. Stuur het bestand naar `POST /bank-transactions/import`. Met `dry_run` zie je eerst wat er geïmporteerd en wat er als dubbel overgeslagen zou worden, zonder dat er iets wordt opgeslagen. De dubbele-transactiecontrole en het automatisch koppelen werken hetzelfde als bij een import in de app. Alle details staan in de API-documentatie op `/api/docs` in de app.
 
+## Importeren via een AI-koppeling
+
+Een AI-assistent zoals Claude of ChatGPT kan een MT940-afschrift voor je inlezen. De koppeling heeft daarvoor het recht **Bank: afschriften inlezen** nodig. Hoe dat werkt, lees je bij [AI-koppelingen](/integraties/ai-koppelingen#bankafschriften-inlezen).
+
 ---
 
 ## Geïmporteerde batches beheren
@@ -86,7 +96,9 @@ De importpagina toont je **recente imports** voor de gekozen administratie: de v
 
 ### Een importbatch verwijderen
 
-Heb je het verkeerde bestand of de verkeerde periode geïmporteerd? Dan kun je een hele importbatch verwijderen. Hiermee verwijder je in één keer elke transactie uit die import. Facturen die door gekoppelde transacties op betaald zijn gezet, veranderen niet.
+Heb je het verkeerde bestand of de verkeerde periode geïmporteerd? Dan kun je een hele importbatch verwijderen. Hiermee verwijder je in één keer elke transactie uit die import.
+
+Is een transactie uit de import al gekoppeld aan een factuur of geboekt, dan wordt de import niet verwijderd. Je ziet dan hoeveel transacties dat zijn. Maak het koppelen of boeken eerst ongedaan in het scherm **Banktransacties** en verwijder de import daarna. Zo blijft er geen factuur op betaald staan door een transactie die niet meer bestaat.
 
 <Warning>
   Als je een importbatch verwijdert, worden alle transacties ervan definitief verwijderd. Dit kun je niet ongedaan maken. Wil je maar een paar transacties verwijderen? Verwijder ze dan los vanuit het scherm **Banktransacties**.
