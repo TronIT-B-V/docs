@@ -99,6 +99,7 @@
           {
             "group": "Boekhouding",
             "pages": [
+              "boekhouding/instellen-en-importeren",
               "boekhouding/btw-aangifte"
             ]
           },
