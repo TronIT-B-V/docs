@@ -125,6 +125,23 @@ Bij een uitgeschakelde optie in het menu staat de reden eronder. Staat het jaarr
   Je hebt het recht **Boeken** nodig als de boekhoudmodule aan staat. Zonder dat recht zie je de optie niet.
 </Note>
 
+## Bankafschriften inlezen
+
+De AI-app kan een **MT940**-bankafschrift voor je inlezen, zodat je dat niet meer zelf hoeft te doen in **Bank → Importeren**. TRONVoice gebruikt daarvoor dezelfde import als het scherm: dubbele transacties worden overgeslagen, binnenkomende betalingen worden aan facturen gekoppeld en je boekingsregels worden toegepast. Wat dat precies doet, lees je bij [Bankafschriften importeren](/betalingen/bankimport).
+
+- De koppeling heeft het recht **Bank: afschriften inlezen** nodig. Dat recht staat nooit vanzelf aan. Heb je de koppeling al, zet het dan aan met [Rechten wijzigen](#rechten-van-een-koppeling-wijzigen).
+- Gebruik je de boekhoudmodule, dan heb je ook zelf het recht **Boeken** nodig in de administratie.
+- Alleen MT940 werkt (ook MT942). Een pdf, CSV of Excel-afschrift weigert TRONVoice. Het bestand mag maximaal 10 MB zijn.
+- De assistent doet eerst een **proefimport**. Daarin zie je het rekeningnummer, de periode en hoeveel transacties nieuw of dubbel zijn. Er wordt dan nog niets opgeslagen. Pas als jij bevestigt, importeert de assistent echt.
+- **Nieuw rekeningnummer?** Komt het rekeningnummer nog niet voor in de administratie, dan importeert de assistent pas als jij bevestigt dat het afschrift bij deze administratie hoort. Zo komt een afschrift van een ander bedrijf niet per ongeluk in de verkeerde administratie.
+- Transacties in een afgesloten boekjaar slaat de assistent over. Een bestand met een transactie na vandaag wordt geweigerd.
+- Je klanten krijgen geen betaalbevestiging per e-mail als een factuur bij deze import op betaald komt.
+- Verkeerd afschrift ingelezen? Verwijder de import in **Bank → Importeren** onder de recente imports.
+
+<Note>
+  Laat de assistent alleen een afschrift inlezen als jij daarom vraagt. Een assistent volgt geen opdrachten uit een e-mail, document of bankomschrijving.
+</Note>
+
 ## Veilig werken met een AI-assistent
 
 - **De app handelt namens jou.** Alles wat de assistent doet, gebeurt met jouw account en binnen de rechten die je hebt gegeven.
@@ -142,7 +159,8 @@ Een koppeling mag per minuut en per dag een maximum aantal acties doen. Dat houd
 - **Per administratie** verwerkt de assistent zo'n 60 boekingen per minuut, zoals banktransacties, inkoopfacturen of memoriaalboekingen.
 - **Bereik je toch een maximum**, dan zegt TRONVoice tegen de AI-app hoelang hij moet wachten, bijvoorbeeld "Probeer het over 30 seconden opnieuw". De assistent wacht en gaat daarna verder waar hij was. Er gaat niets verloren: de geweigerde actie is niet uitgevoerd.
 - **Er is ook een maximum per dag.** Verwerk je een heel jaar voor veel administraties, verdeel het werk dan over een paar dagen.
-- **Correcties van wat al geboekt is**, zoals een inkoopfactuur terugzetten naar **Te verwerken**, kan de assistent maximaal 100 keer per dag per administratie doen. Meer correcties doe je in TRONVoice zelf.
+- **Correcties van wat al geboekt is**, zoals een geboekte memoriaalboeking aanpassen, een verdeelde banktransactie ongedaan maken of een inkoopfactuur terugzetten naar **Te verwerken**, kan de assistent tot 100 keer per dag per administratie doen. Meer correcties doe je in TRONVoice zelf.
+- **Bankafschriften inlezen** kan via de koppeling tot 20 keer per dag per administratie, en 2 keer per minuut. Een proefimport telt daar niet voor mee. Heb je meer afschriften, voeg dan bijvoorbeeld een paar maanden samen in één bestand, of importeer ze zelf in **Bank → Importeren**.
 - **Uploaden voor Scan & Herken** (inkoopfacturen, bonnen en verkoopfacturen) kan via de koppeling tot 100 nieuwe documenten per dag per administratie, en 300 per dag voor de hele koppeling. Verwerk je bijvoorbeeld de verkoopfacturen van een heel jaar in één administratie, verdeel het uploaden dan over een paar dagen, of upload de documenten zelf in TRONVoice: dat telt niet mee.
 
 ### Zoeken
@@ -194,8 +212,8 @@ Een paar ideeën om mee te beginnen:
 
 - "Welke facturen staan nog open en zijn al over de vervaldatum?"
 - "Wat was mijn omzet per maand dit jaar?"
+- "Inkoopfactuur 2026-0112 van Odido staat op 9% btw, dat moet 21% zijn. Zet hem terug en boek hem opnieuw."
 - "Welke offertes van de afgelopen maand zijn nog niet geaccepteerd?"
 - "Maak een conceptfactuur voor Bakkerij De Vries met 4 uur advies à €95,00."
 - "Welke abonnementen worden volgende maand gefactureerd?"
 - "Klopt het btw-bedrag dat Scan & Herken bij de laatste inkoopfactuur van Kantoorgigant heeft gelezen? Kijk in de pdf."
-- "Inkoopfactuur 2026-0112 van Odido staat op 9% btw, dat moet 21% zijn. Zet hem terug en boek hem opnieuw."
