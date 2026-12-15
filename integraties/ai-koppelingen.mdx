@@ -103,7 +103,7 @@ Met het recht **Rekeningen en boekingsregels** richt de assistent de boekhouding
 - Een boekingsregel boekt alleen **nieuwe** bankregels: bij elke import en elke banksynchronisatie, ook als de koppeling later stopt. Bestaande bankregels boekt de assistent niet. Wil je dat, gebruik dan **Toepassen** bij de regel in TRONVoice.
 - Voordat hij een regel opslaat, laat de assistent zien op hoeveel bankregels van het afgelopen jaar de regel past, met voorbeelden. Controleer dat aantal en de rekening, en bevestig pas daarna.
 - Een regel van de assistent heeft altijd een tegenrekening (IBAN), of een tekst van minstens 4 zichtbare tekens in de naam of omschrijving samen met de richting (geld in of uit). Zo past een regel nooit per ongeluk op al je bankregels. Een tekst met onzichtbare tekens of stuurtekens weigert TRONVoice: de regel moet passen op precies wat jij te zien krijgt.
-- In **Instellingen → Boekhouding → Boekingsregels** staat bij zo'n regel **Gemaakt door** met de naam van de AI-app. Heeft de assistent een regel gewijzigd die je zelf had gemaakt, dan staat er **Gewijzigd door** met de naam van de AI-app, tot je de regel zelf weer wijzigt. Wat er precies veranderde, zie je in het logboek. Een regel verwijderen of de volgorde wijzigen doe je daar zelf.
+- In **Instellingen → Boekhouding → Boekingsregels** staat bij zo'n regel **Gemaakt door** met de naam van de AI-app. Boven de lijst staat dan ook dat zulke regels blijven boeken nadat je de koppeling intrekt. Heeft de assistent een regel gewijzigd die je zelf had gemaakt, dan staat er **Gewijzigd door** met de naam van de AI-app, tot je de regel zelf weer wijzigt. Wat er precies veranderde, zie je in het logboek. Een regel verwijderen of de volgorde wijzigen doe je daar zelf.
 
 <Note>
   Op een rekening waarop al is geboekt, blijven rekeningnummer, rubriek en normale zijde vast, ook in TRONVoice zelf. Zo kloppen eerdere jaren, de btw-aangifte en je rapporten. Wil je ze toch anders? Maak dan een nieuwe rekening en boek het saldo over met een memoriaalboeking.
@@ -235,6 +235,13 @@ Ga naar **Instellingen → AI-koppelingen**. Hier zie je:
 - welke acties de app onlangs heeft uitgevoerd.
 
 Herken je een koppeling niet, of gebruik je hem niet meer? Klik dan op **Intrekken**. De app heeft direct geen toegang meer.
+
+Heeft de app boekingsregels gemaakt die nog aan staan, dan noemt de bevestiging ze, bijvoorbeeld: "Claude maakte 3 boekingsregels. Die blijven boeken." Met **Bekijk ze bij Boekingsregels** zie je welke het zijn. Het vinkje **Ook deze regels uitzetten** staat standaard aan:
+
+- **Aangevinkt**: de regels gaan uit. Ze worden niet verwijderd; je zet ze later weer aan bij **Instellingen → Boekhouding → Boekingsregels**. In het logboek staat per regel dat hij is uitgezet bij het intrekken van de koppeling.
+- **Niet aangevinkt**: de regels blijven nieuwe bankregels boeken, ook zonder koppeling.
+
+Een regel in een administratie waar jij niet mag boeken, of waar de boekhouding uit staat, blijft aan. De melding na het intrekken zegt hoeveel regels uit staan en hoeveel niet.
 
 ### Rechten van een koppeling wijzigen
 
