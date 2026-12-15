@@ -170,7 +170,7 @@ Werk je met een eigen koppeling of script, dan kun je dit ook via de TRONVoice A
 - banktransacties ophalen en filteren, bijvoorbeeld op status, datum of bedrag
 - een transactie aan een factuur koppelen of weer loskoppelen, ook met een deelbedrag
 - een transactie negeren of terugzetten
-- een factuur op betaald zetten zonder banktransactie, bijvoorbeeld bij een contante betaling (recht **Facturen schrijven**)
+- een factuur op betaald zetten zonder banktransactie, bijvoorbeeld bij een contante betaling (recht **Facturen schrijven**). Met `paid_via` geef je aan hoe het geld binnenkwam: `bank` (standaard), `cash` (contant) of `private` (privé ontvangen). Dat bepaalt waar de boekhouding de betaling boekt.
 
 Let op: met **Banktransacties schrijven** kan een koppeling een factuur op betaald zetten. Je klant krijgt hooguit één betaalbevestiging per factuur per 24 uur, ook als een factuur vaker op betaald en weer open wordt gezet. Een betaling via Mollie of incasso zet je via de API niet terug naar open.
 
