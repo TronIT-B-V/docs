@@ -46,7 +46,7 @@ Ontvang je een betaling buiten een automatisch kanaal om, bijvoorbeeld een banko
   </Step>
   <Step title="Stel de betaalgegevens in">
     Stel eventueel in:
-    - **Betaald op**: standaard vandaag als je dit leeg laat.
+    - **Betaald op**: standaard vandaag. Een datum in de toekomst kan niet.
     - **Betaalreferentie**: een vrij invulveld, bijvoorbeeld een regelnummer van het bankafschrift.
   </Step>
   <Step title="Bevestig">
@@ -64,7 +64,11 @@ Staat de boekhoudmodule aan, dan boekt TRONVoice de betaling meteen op de betaal
 | **Contant ontvangen** | Kas aan debiteuren, in het dagboek Kas. |
 | **Privé ontvangen** | Privé-opnamen aan debiteuren (eenmanszaak, vof) of Rekening-courant dga aan debiteuren (bv), in het memoriaal. |
 
-Na het opslaan zie je in de melding en bij **Deze factuur is betaald** waar de betaling is geboekt, bijvoorbeeld "Geboekt op 1700 Rekening-courant DGA, memoriaal MEM2026-0001". Klik erop om de boeking in het grootboek te openen. Wordt er niets geboekt, dan staat daar waarom. Bijvoorbeeld omdat de betaaldatum vóór de startdatum van je boekhouding ligt, of omdat de factuur al via de bank is betaald.
+Na het opslaan zie je in de melding en bij **Deze factuur is betaald** waar de betaling is geboekt, bijvoorbeeld "Geboekt op 1700 Rekening-courant DGA, memoriaal MEM2026-0001". Klik erop om de boeking in het grootboek te openen. Bij **Zakelijke bankrekening** staat erbij dat de betaling op Kruisposten staat tot de banktransactie aan de factuur gekoppeld is.
+
+Wordt er niets geboekt, dan zie je de reden in een aparte oranje melding en bij **Deze factuur is betaald**. Bijvoorbeeld omdat de betaaldatum vóór de startdatum van je boekhouding ligt, of omdat de factuur al via de bank is betaald.
+
+Bij een betaalde factuur staat onder **Via** dezelfde betaalwijze als in de keuze: **Zakelijke bankrekening**, **Contant ontvangen** of **Privé ontvangen**.
 
 Een factuur van vóór de startdatum van je boekhouding staat als openstaande debiteur in je beginbalans. Zet je die na de startdatum op betaald (zakelijke bankrekening, contant of privé), dan boekt TRONVoice de betaling ook. Zo staat de debiteur niet langer open.
 
@@ -76,7 +80,7 @@ Dit kan alleen bij een betaling die je zelf hebt vastgelegd. Is de factuur betaa
 
 ### Factuur is al betaald bij het aanmaken
 
-Maak je een factuur voor iets dat al is betaald, vink dan bij het aanmaken **Factuur is al betaald** aan. Vul **Betaald op** in en kies onder **Hoe is betaald?** de betaalwijze. Zodra je de factuur verstuurt, staat hij op **Betaald** en boekt TRONVoice de betaling zoals hierboven.
+Maak je een factuur voor iets dat al is betaald, vink dan bij het aanmaken **Factuur is al betaald** aan. Kies onder **Hoe is betaald?** de betaalwijze en vul **Betaald op** in. Zodra je de factuur verstuurt, staat hij op **Betaald** en boekt TRONVoice de betaling zoals hierboven.
 
 <Note>
 Met de boekhoudmodule aan heb je voor al deze handelingen het recht **Boeken** nodig. Ligt de betaling in een afgesloten boekjaar of een ingediende btw-periode, dan kun je de betaalwijze niet meer wijzigen.
