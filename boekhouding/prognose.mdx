@@ -1,0 +1,137 @@
+---
+title: "Prognose"
+description: "Reken het geboekte resultaat van een klant door naar één tot vier jaren en stuur een prognose als pdf in de huisstijl van je kantoor."
+---
+
+Met **Prognose** maak je voor een klant een verwachting van het resultaat. TRONVoice neemt het geboekte resultaat van een basisperiode, rekent het om naar een heel jaar en laat het groeien met een percentage dat jij kiest. Je past regels aan waar nodig, schrijft een korte brief en stuurt de prognose als pdf naar de klant of de bank.
+
+<Note>
+  Prognose is er voor accountants- en administratiekantoren. Je ziet het alleen als je organisatie een accountantskantoor is, de module Boekhouding voor de administratie aan staat en je de boekhouding mag inzien. Maken en wijzigen kan met het recht **Boeken**.
+</Note>
+
+Je vindt het in het menu onder **Boekhouding → Prognose**, direct onder Jaarrekening. Er zijn twee tabbladen: **Prognoses** en **Standaardteksten**.
+
+---
+
+## Zo rekent TRONVoice
+
+Je kiest een van drie methodes:
+
+| Methode | Basis | Omgerekend naar een jaar |
+|---|---|---|
+| **Vorig jaar** | De cijfers van het basisjaar | × 1 |
+| **Eerste kwartaal × 4** | Januari tot en met maart van het basisjaar | × 4 |
+| **Eerste maand × 12** | Januari van het basisjaar | × 12 |
+
+Daarna rekent TRONVoice per jaar door:
+
+- **Het eerste prognosejaar** is de basis maal (1 + groei). Met 5% groei wordt € 120.000 dus € 126.000.
+- **Elk volgend jaar** groeit verder op het jaar ervoor, met het percentage van dat jaar.
+
+Het groeipercentage mag ook negatief zijn, van −99,99% tot en met 1.000%. Je kiest het eerste prognosejaar (dit jaar of tot drie jaar verder) en 1 tot 4 jaren. Elk jaar krijgt een eigen percentage; dat staat eerst gelijk aan de **Groei per jaar**.
+
+De basis komt uit de resultaatrekeningen van de administratie. De afsluitboeking van een afgesloten jaar telt niet mee, dus ook een afgesloten jaar heeft gewoon cijfers. Kies je **Vorig jaar** met 0% groei, dan is het resultaat precies het geboekte resultaat van dat jaar.
+
+<Tip>
+  Bij een kwartaal of een maand houdt de berekening geen rekening met seizoenen. TRONVoice waarschuwt je daarvoor. Pas de regels aan die per seizoen sterk verschillen.
+</Tip>
+
+---
+
+## Een prognose maken
+
+<Steps>
+  <Step title="Begin een nieuwe prognose">
+    Ga naar **Boekhouding → Prognose** en klik op **Nieuwe prognose**.
+  </Step>
+  <Step title="Kies de berekening">
+    Kies bij **Berekening** de methode, het basisjaar, de rechtsvorm, de **Groei per jaar**, het **Eerste prognosejaar** en het **Aantal jaren**. Onder de velden zie je meteen hoe TRONVoice rekent, bijvoorbeeld "Omzet 2025 € 120.000 × 1,05 = € 126.000 in 2026".
+  </Step>
+  <Step title="Controleer de cijfers">
+    Bij **Cijfers** zie je per regel de basis en elk prognosejaar. Klik op een regel om de grootboekrekeningen eronder te zien.
+  </Step>
+  <Step title="Schrijf de brief">
+    Vul bij **Brief** de t.a.v., de aanhef, de datum, behandeld door, de ondertekenaar en de functie in. De inleiding en de slottekst komen uit de standaardteksten van je kantoor; je kunt ze hier aanpassen.
+  </Step>
+  <Step title="Sla op en bekijk de pdf">
+    Klik op **Opslaan** en daarna op **PDF bekijken**. De pdf opent in een nieuw tabblad, met CONCEPT op elke pagina.
+  </Step>
+</Steps>
+
+### Een regel aanpassen
+
+Klik bij een regel op **Aanpassen**. Je kiest:
+
+- **Volgens de berekening**: de regel volgt de groei per prognosejaar.
+- **Eigen groei per jaar**: één percentage voor deze regel in elk jaar.
+- **Vast bedrag per jaar**: een bedrag in hele euro's per jaar.
+- **Op nul (eenmalig)**: alleen bij buitengewone baten en lasten. Die staan standaard al op nul, omdat ze niet terugkomen.
+
+Je kunt een korte **Toelichting** toevoegen. Die staat op de toelichtingspagina van de pdf. Klik op **Toepassen**. Een aangepaste regel krijgt een label, zoals **Vast bedrag** of **3% per jaar**. Met **Terugzetten** volgt de regel weer de berekening.
+
+### Let op-meldingen
+
+TRONVoice waarschuwt je, maar houdt je niet tegen, als:
+
+- het basisjaar nog niet is afgesloten;
+- je met een kwartaal of een maand rekent;
+- er rekeningen zijn die niet bij een regel horen. Die tellen mee onder **Overige bedrijfskosten**, zodat er nooit iets ontbreekt;
+- er belastingen naar de winst zijn geboekt. Bij een bv eindigt de prognose op het **Resultaat vóór belastingen**.
+
+Staat er in de basisperiode niets geboekt, of ligt de periode nog in de toekomst? Dan kun je geen pdf maken. Je krijgt een knop om een ander basisjaar of de methode **Vorig jaar** te kiezen.
+
+---
+
+## De pdf
+
+De pdf volgt de opbouw van een prognosebrief: je kantoor rechtsboven, de klant links, de titel, de datum en behandeld door, de inleiding, de cijfers in euro's, de slottekst en de ondertekening. Logo, kleuren en lettertype komen uit de [huisstijl van de boekhoud-pdf's](/boekhouding/huisstijl-pdfs).
+
+Bij **PDF** kies je:
+
+| Optie | Wat het doet |
+|---|---|
+| **Kolom Realisatie** | De geboekte cijfers van de basisperiode naast de prognose. |
+| **Specificatie per grootboekrekening** | Onder elke regel de rekeningen met hun bedrag in de basisperiode. |
+| **Toelichting met uitgangspunten** | Een extra pagina met de methode, de percentages en de aangepaste regels. |
+
+Met één jaar en zonder realisatiekolom staan de regels en de totalen in twee kolommen, zoals in een klassieke prognosebrief. Met meer jaren of met de realisatiekolom krijgt elk jaar een eigen kolom.
+
+---
+
+## Definitief maken
+
+Is de prognose klaar? Klik op **Definitief maken** en bevestig.
+
+- De pdf wordt opgeslagen zoals hij op dat moment is. Wie hem later downloadt, krijgt precies dezelfde pdf, ook als er daarna nog wordt geboekt of de huisstijl verandert.
+- Een definitieve prognose kun je niet meer wijzigen en niet verwijderen.
+- Wil je toch iets aanpassen? Klik op **Kopie maken**. Je krijgt een nieuwe concept-prognose met dezelfde instellingen.
+
+Een concept kun je verwijderen met **Verwijderen**. In het overzicht zie je bij elke prognose wie hem het laatst heeft bijgewerkt, of wie hem definitief heeft gemaakt.
+
+---
+
+## Standaardteksten van je kantoor
+
+Op het tabblad **Standaardteksten** staan de aanhef, de functie van de ondertekenaar, de inleiding en de slottekst die elke nieuwe prognose krijgt. Ze gelden voor alle administraties van je kantoor. Alleen een eigenaar of beheerder kan ze wijzigen.
+
+Een prognose krijgt een kopie van deze teksten. Wijzig je de standaardteksten later, dan veranderen bestaande prognoses niet. Met **TRONVoice-standaard terugzetten** zet je de standaardteksten van TRONVoice terug.
+
+### Invulplekken
+
+In de inleiding en de slottekst kun je invulplekken gebruiken. In de pdf staat dan de echte waarde.
+
+| Invulplek | Wordt |
+|---|---|
+| `{onderneming}` | De naam van de onderneming |
+| `{plaats_onderneming}` | De plaats van de onderneming |
+| `{rechtsvorm}` | Bijvoorbeeld "eenmanszaak" |
+| `{jaar}` | Het eerste prognosejaar |
+| `{jaren}` | "het jaar 2026" of "de jaren 2026 tot en met 2029" |
+| `{basisjaar}` | Het basisjaar |
+| `{methode}` | Bijvoorbeeld "de cijfers over 2025" |
+| `{percentage}` | De groei per jaar, bijvoorbeeld "5%" |
+| `{datum}` | De datum van de brief, bijvoorbeeld "15 december 2026" |
+| `{kantoor}` | De naam van je kantoor |
+| `{plaats_kantoor}` | De plaats van je kantoor |
+
+Gebruik je een invulplek die niet in de lijst staat, dan meldt TRONVoice dat. In een prognose staat zo'n invulplek dan letterlijk in de pdf; in de standaardteksten kun je hem niet opslaan.
