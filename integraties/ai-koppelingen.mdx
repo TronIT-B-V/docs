@@ -155,7 +155,7 @@ De AI-app kan een **MT940**-bankafschrift voor je inlezen, zodat je dat niet mee
 - Alleen MT940 werkt (ook MT942). Een pdf, CSV of Excel-afschrift weigert TRONVoice. Het bestand mag maximaal 10 MB zijn.
 - De assistent doet eerst een **proefimport**. Daarin zie je het rekeningnummer, de periode en hoeveel transacties nieuw of dubbel zijn. Er wordt dan nog niets opgeslagen. Pas als jij bevestigt, importeert de assistent echt. Dat gebeurt met precies hetzelfde bestand: is het bestand anders dan bij de proefimport (bijvoorbeeld omdat een link intussen iets anders geeft), dan wordt er niets geïmporteerd.
 - **Nieuw rekeningnummer?** Komt het rekeningnummer nog niet voor in de administratie, dan importeert de assistent pas als jij bevestigt dat het afschrift bij deze administratie hoort. Zo komt een afschrift van een ander bedrijf niet per ongeluk in de verkeerde administratie.
-- Transacties in een afgesloten boekjaar slaat de assistent over. Een bestand met een transactie na vandaag wordt geweigerd.
+- Transacties in een afgesloten boekjaar slaat de assistent over, en ook transacties in een jaar waarvan het jaarrekeningdossier in review staat of akkoord is. De assistent zegt hoeveel hij heeft overgeslagen en van welk jaar. Die importeer je zelf in **Bank → Importeren**. Een bestand met een transactie na vandaag wordt geweigerd.
 - Je klanten krijgen geen betaalbevestiging per e-mail als een factuur bij deze import op betaald komt.
 - Verkeerd afschrift ingelezen? Verwijder de import in **Bank → Importeren** onder de recente imports.
 
@@ -185,6 +185,17 @@ Aanpassen kan alleen bij een memoriaalboeking die je zelf hebt ingevoerd en die 
 
 In die gevallen storneer je de boeking en boek je hem opnieuw. TRONVoice noemt de reden, zowel in het scherm als aan de assistent.
 
+## Een gecontroleerd jaar blijft dicht voor de assistent
+
+Staat het jaarrekeningdossier van een jaar in review of akkoord, dan heeft je accountant de cijfers van dat jaar nagekeken. Via een AI-koppeling verandert daarna niets meer aan dat jaar. De assistent kan dan niet:
+
+- een banktransactie uit dat jaar op een grootboekrekening boeken of verdelen, of zo'n boeking ongedaan maken;
+- transacties uit dat jaar inlezen met een bankafschrift (die slaat hij over);
+- een geboekte inkoopfactuur uit dat jaar terugzetten, archiveren, uit het archief halen of wijzigen. Ook een geboekte factuur naar dat jaar verplaatsen kan niet;
+- een geboekte memoriaalboeking uit dat jaar aanpassen.
+
+De assistent noemt het jaar en de stand van het dossier. Moet er toch iets veranderen, doe dat dan zelf in TRONVoice. Daar krijg je een waarschuwing, en je accountant ziet de wijziging in het dossier.
+
 ## Een factuur op betaald zetten
 
 Met het recht om de bank af te letteren zet de assistent een verkoopfactuur op betaald als er geen banktransactie bij hoort. De assistent vraagt je dan naar de betaaldatum, een referentie en hoe het geld binnenkwam: op de zakelijke bankrekening, contant of privé ontvangen. TRONVoice boekt de betaling op de bijbehorende rekening, net als wanneer je het zelf doet. Lees meer in [Factuurbetalingen volgen](/facturen/betalingen-volgen#wat-er-in-de-boekhouding-gebeurt). De klant krijgt geen e-mail.
@@ -206,7 +217,7 @@ Een koppeling mag per minuut en per dag een maximum aantal acties doen. Dat houd
 - **Per administratie** verwerkt de assistent zo'n 60 boekingen per minuut, zoals banktransacties, inkoopfacturen of memoriaalboekingen.
 - **Bereik je toch een maximum**, dan zegt TRONVoice tegen de AI-app hoelang hij moet wachten, bijvoorbeeld "Probeer het over 30 seconden opnieuw". De assistent wacht en gaat daarna verder waar hij was. Er gaat niets verloren: de geweigerde actie is niet uitgevoerd.
 - **Er is ook een maximum per dag.** Verwerk je een heel jaar voor veel administraties, verdeel het werk dan over een paar dagen.
-- **Correcties van wat al geboekt is**, zoals een geboekte memoriaalboeking aanpassen, een verdeelde banktransactie ongedaan maken of een inkoopfactuur terugzetten naar **Te verwerken**, kan de assistent tot 100 keer per dag per administratie doen. Meer correcties doe je in TRONVoice zelf.
+- **Correcties van wat al geboekt is**, zoals een geboekte memoriaalboeking aanpassen, een verdeelde banktransactie ongedaan maken of een geboekte inkoopfactuur terugzetten naar **Te verwerken**, wijzigen, archiveren of uit het archief terughalen, kan de assistent tot 100 keer per dag per administratie doen. Meer correcties doe je in TRONVoice zelf.
 - **Bankafschriften inlezen** kan via de koppeling tot 20 keer per dag per administratie, en 2 keer per minuut. Een proefimport telt daar niet voor mee. Heb je meer afschriften, voeg dan bijvoorbeeld een paar maanden samen in één bestand, of importeer ze zelf in **Bank → Importeren**.
 - **Uploaden voor Scan & Herken** (inkoopfacturen, bonnen en verkoopfacturen) kan via de koppeling tot 100 nieuwe documenten per dag per administratie, en 300 per dag voor de hele koppeling. Verwerk je bijvoorbeeld de verkoopfacturen van een heel jaar in één administratie, verdeel het uploaden dan over een paar dagen, of upload de documenten zelf in TRONVoice: dat telt niet mee.
 - **Rekeningen en boekingsregels** aanmaken of wijzigen kan via de koppeling 50 keer per dag per administratie. Per administratie zijn er via de koppeling maximaal 2.000 grootboekrekeningen en 500 actieve boekingsregels.
