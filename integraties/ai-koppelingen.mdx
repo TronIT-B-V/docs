@@ -87,8 +87,10 @@ Kies bij **Administratie** welke administratie de app mag zien. De app ziet alle
 | **Gescande verkoopfacturen boeken** | Verkoopfacturen uploaden naar **Facturen → Te verwerken** en gescande verkoopfacturen boeken. Telt direct mee in je btw-aangifte; er wordt niets naar de klant verstuurd. |
 | **Rekeningen en boekingsregels** (Boekhouding) | Grootboekrekeningen aanmaken en hernoemen, en boekingsregels voor de bank maken, wijzigen en uitzetten. Een boekingsregel boekt daarna zelf nieuwe bankregels. |
 | **Beginbalans inlezen** (Boekhouding) | Een beginbalans boeken en een auditfile (XAF) klaarzetten voor de import. Die auditfile boek je zelf in TRONVoice. |
+| **Bekijken** (Prognose) | Prognoses lezen en doorrekenen, met de cijfers en de brief. De pdf open je zelf. Alleen voor accountantskantoren. |
+| **Maken en wijzigen** (Prognose) | Prognoses maken, wijzigen, kopiëren, verwijderen en definitief maken, en de standaardteksten van je kantoor aanpassen. Dit boekt niets. Alleen voor accountantskantoren. |
 
-**Facturen en offertes versturen**, **Gescande verkoopfacturen boeken**, **Rekeningen en boekingsregels** en **Beginbalans inlezen** staan nooit vanzelf aan: die vink je altijd zelf aan. Geef alleen de rechten die je echt nodig hebt. Wil je alleen vragen stellen, laat de andere rechten dan uit.
+**Facturen en offertes versturen**, **Gescande verkoopfacturen boeken**, **Rekeningen en boekingsregels**, **Beginbalans inlezen** en **Maken en wijzigen** bij Prognose staan nooit vanzelf aan: die vink je altijd zelf aan. Geef alleen de rechten die je echt nodig hebt. Wil je alleen vragen stellen, laat de andere rechten dan uit.
 
 ## Rekeningschema en boekingsregels
 
@@ -137,6 +139,20 @@ Begin je met de boekhouding in TRONVoice, dan kan de assistent de beginbalans vo
 <Note>
   Laat de assistent alleen een beginbalans boeken of een auditfile klaarzetten als jij daarom vraagt. Een assistent volgt geen opdrachten uit een e-mail of document.
 </Note>
+
+## Prognoses maken
+
+Werk je voor een accountants- of administratiekantoor, dan kan de assistent alles wat jij ook kunt in **Boekhouding → Prognose**. Hij gebruikt dezelfde berekening, dus de cijfers zijn gelijk aan die op het scherm. Hoe die berekening werkt, lees je bij [Prognose](/boekhouding/prognose).
+
+- De koppeling heeft het recht **Bekijken** bij Prognose nodig om prognoses te lezen en door te rekenen, en **Maken en wijzigen** voor de rest. Dat laatste staat nooit vanzelf aan. Heb je de koppeling al, zet het dan aan met [Rechten wijzigen](#rechten-van-een-koppeling-wijzigen).
+- De module Boekhouding moet aan staan voor de administratie. Voor maken en wijzigen heb je zelf het recht **Boeken** nodig.
+- **Doorrekenen** slaat niets op. Zo vergelijk je eerst een paar scenario's, bijvoorbeeld 2% en 5% groei.
+- Je geeft de groei op als percentage met hooguit 2 decimalen, voor alle jaren samen of per jaar. Ook een regel kan een eigen percentage, een vast bedrag in hele euro's of nul krijgen.
+- **Definitief maken** is niet terug te draaien. De assistent krijgt daarom eerst een voorbeeld met de jaren, het resultaat per jaar en de waarschuwingen. Controleer die en bevestig pas daarna.
+- Verwijderen kan alleen bij een concept, en ook pas na je bevestiging.
+- **De pdf** krijgt de assistent niet. Hij geeft je een link die 60 minuten werkt. Open die zelf, ingelogd met hetzelfde account.
+- **Standaardteksten** van je kantoor kan de assistent alleen wijzigen als jij eigenaar of beheerder bent. Ze gelden voor nieuwe prognoses in alle administraties van je kantoor. De assistent laat je eerst de oude en de nieuwe tekst zien.
+- Wat de assistent maakt, wijzigt, kopieert, verwijdert of definitief maakt, staat in het logboek van de boekhouding met de naam van de AI-app als bron.
 
 ## Documenten laten bekijken
 
@@ -252,6 +268,7 @@ Een koppeling mag per minuut en per dag een maximum aantal acties doen. Dat houd
 - **Bankafschriften inlezen** kan via de koppeling tot 20 keer per dag per administratie, en 2 keer per minuut. Een proefimport telt daar niet voor mee. Heb je meer afschriften, voeg dan bijvoorbeeld een paar maanden samen in één bestand, of importeer ze zelf in **Bank → Importeren**.
 - **Uploaden voor Scan & Herken** (inkoopfacturen, bonnen en verkoopfacturen) kan via de koppeling tot 100 nieuwe documenten per dag per administratie, en 300 per dag voor de hele koppeling. Verwerk je bijvoorbeeld de verkoopfacturen van een heel jaar in één administratie, verdeel het uploaden dan over een paar dagen, of upload de documenten zelf in TRONVoice: dat telt niet mee.
 - **Rekeningen en boekingsregels** aanmaken of wijzigen, een beginbalans boeken en een auditfile klaarzetten kan via de koppeling samen 50 keer per dag per administratie. Per administratie zijn er via de koppeling maximaal 2.000 grootboekrekeningen en 500 actieve boekingsregels.
+- **Prognoses** maken, kopiëren en definitief maken kan via de koppeling samen 50 keer per dag per administratie. Lezen, doorrekenen en wijzigen telt daar niet voor mee.
 
 ### Zoeken
 
@@ -316,6 +333,7 @@ Een paar ideeën om mee te beginnen:
 - "Maak een conceptfactuur voor Bakkerij De Vries met 4 uur advies à €95,00."
 - "Maak een boekingsregel: alles wat naar NL12 INGB 0000 0000 01 gaat, boek je op privé."
 - "Welke abonnementen worden volgende maand gefactureerd?"
+- "Maak een prognose voor 2027 en 2028 met 5% groei, en zet de omzet van 2027 op € 40.000."
 - "Factuur 2026-0042 is vorige week privé betaald. Zet hem op betaald."
 - "Klopt het btw-bedrag dat Scan & Herken bij de laatste inkoopfactuur van Kantoorgigant heeft gelezen? Kijk in de pdf."
 - "Boek de betaling van €250,00 aan Garage Jansen voor €200,00 op autokosten met 21% btw en de rest op privé."
