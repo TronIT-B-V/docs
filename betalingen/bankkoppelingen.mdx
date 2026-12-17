@@ -1,6 +1,6 @@
 ---
 title: "Je bankrekening koppelen aan TRONVoice"
-description: "Koppel je bankrekening via Ponto om transacties automatisch te importeren en te koppelen aan openstaande facturen in TRONVoice, of importeer MT940-bestanden."
+description: "Koppel je bankrekening via Ponto om transacties automatisch te importeren en te koppelen aan openstaande facturen in TRONVoice, of importeer zelf een bankafschrift (CAMT.053 of MT940)."
 ---
 
 Als je je bankrekening koppelt, importeert TRONVoice je transacties automatisch en koppelt het binnenkomende betalingen aan openstaande facturen. In plaats van facturen handmatig op betaald te zetten, werken gekoppelde transacties de factuurstatus voor je bij.
@@ -105,19 +105,19 @@ Hoort een transactie niet bij een factuur (bijvoorbeeld bankkosten of een intern
 
 ---
 
-## Bankafschriften handmatig importeren (MT940)
+## Bankafschriften handmatig importeren (CAMT.053 of MT940)
 
-Wil je geen live bankkoppeling gebruiken, of wordt je bank niet ondersteund door Ponto, dan kun je transacties handmatig importeren met MT940-bankafschriftbestanden.
+Wil je geen live bankkoppeling gebruiken, of wordt je bank niet ondersteund door Ponto, dan kun je transacties handmatig importeren met een bankafschrift: CAMT.053 (.xml of .zip) of MT940.
 
 <Steps>
-  <Step title="Exporteer een MT940-bestand bij je bank">
-    Log in op het internetbankieren van je bank en exporteer een afschrift in MT940-formaat. De meeste Nederlandse banken ondersteunen dit formaat.
+  <Step title="Exporteer een afschrift bij je bank">
+    Log in op het internetbankieren van je bank en exporteer een afschrift als CAMT.053 of MT940. Kun je kiezen, neem dan CAMT.053.
   </Step>
   <Step title="Ga naar de importpagina">
     Ga in TRONVoice naar **Betalingen → Banktransacties** en klik op **Importeren**.
   </Step>
   <Step title="Kies je administratie en upload het bestand">
-    Kies de administratie waar de transacties bij horen, selecteer je MT940-bestand (maximaal 10 MB) en klik op **Importeren**.
+    Kies de administratie waar de transacties bij horen, selecteer je bankafschrift (maximaal 10 MB) en klik op **Importeren**.
   </Step>
   <Step title="Bekijk het resultaat">
     TRONVoice toont hoeveel transacties zijn geïmporteerd en hoeveel er automatisch zijn gekoppeld. Niet-gekoppelde transacties verschijnen in de gewone transactielijst om handmatig te koppelen.
@@ -125,8 +125,12 @@ Wil je geen live bankkoppeling gebruiken, of wordt je bank niet ondersteund door
 </Steps>
 
 <Tip>
-  Bij een MT940-import draait het automatisch koppelen meteen na de import. Je kunt automatische koppelingen daarna controleren en aanpassen in de transactielijst.
+  Bij het importeren van een afschrift draait het automatisch koppelen meteen na de import. Je kunt automatische koppelingen daarna controleren en aanpassen in de transactielijst.
 </Tip>
+
+<Warning>
+  Importeer je eerst een afschrift en maak je daarna een bankkoppeling over dezelfde periode, dan kunnen transacties dubbel binnenkomen. Een synchronisatie vergelijkt niet met geïmporteerde bestanden. Andersom gaat het wel goed: een afschrift slaat over wat al via de bankkoppeling binnenkwam. Lees meer bij [Bescherming tegen dubbele transacties](/betalingen/bankimport#bescherming-tegen-dubbele-transacties).
+</Warning>
 
 ---
 
