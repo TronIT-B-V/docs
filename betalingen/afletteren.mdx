@@ -5,7 +5,7 @@ description: "Koppel geïmporteerde banktransacties aan openstaande facturen in 
 
 Afletteren is het koppelen van binnenkomende banktransacties aan de facturen die ermee betaald zijn. Als een transactie aan een factuur wordt gekoppeld, zet TRONVoice die factuur op betaald, zodat je nooit zelf factuurstatussen hoeft bij te werken.
 
-Transacties komen op het afletterscherm terecht via een automatische [bankkoppeling](/betalingen/bankkoppelingen) of een handmatige [MT940-import](/betalingen/bankimport). De koppellogica is hetzelfde, ongeacht hoe ze binnenkwamen.
+Transacties komen op het afletterscherm terecht via een automatische [bankkoppeling](/betalingen/bankkoppelingen) of een [geïmporteerd bankafschrift](/betalingen/bankimport) (CAMT.053 of MT940). De koppellogica is hetzelfde, ongeacht hoe ze binnenkwamen.
 
 ---
 
@@ -29,7 +29,7 @@ De tellers bovenaan tonen hoeveel transacties er in elke staat zitten. Je kunt z
 
 ## Automatisch koppelen
 
-Als transacties worden geïmporteerd, via synchronisatie of een MT940-import, probeert TRONVoice elke binnenkomende betaling te koppelen aan een verstuurde factuur. Om te voorkomen dat een betaling aan de verkeerde klant wordt gekoppeld, koppelt het alleen op sterke signalen, in deze volgorde:
+Als transacties worden geïmporteerd, via synchronisatie of een geïmporteerd bankafschrift, probeert TRONVoice elke binnenkomende betaling te koppelen aan een verstuurde factuur. Om te voorkomen dat een betaling aan de verkeerde klant wordt gekoppeld, koppelt het alleen op sterke signalen, in deze volgorde:
 
 1. **Een factuurnummer in de omschrijving** plus een exacte overeenkomst van het bedrag
 2. Een **betalingskenmerk** dat overeenkomt met een factuurnummer, plus een exacte overeenkomst van het bedrag

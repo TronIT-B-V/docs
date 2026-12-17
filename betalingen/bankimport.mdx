@@ -1,24 +1,28 @@
 ---
-title: "Bankafschriften importeren met MT940-bestanden"
-description: "Upload handmatig MT940-bankafschriftbestanden om transacties in TRONVoice te importeren als je geen automatische Ponto-bankkoppeling gebruikt."
+title: "Bankafschriften importeren (CAMT.053 en MT940)"
+description: "Upload zelf een CAMT.053- of MT940-bankafschrift om transacties in TRONVoice te importeren als je geen automatische Ponto-bankkoppeling gebruikt."
 ---
 
-Gebruik je geen automatische [bankkoppeling](/betalingen/bankkoppelingen), dan kun je je transacties toch in TRONVoice krijgen door **MT940**-bankafschriftbestanden te importeren. MT940 is het standaardformaat voor afschriftexports dat vrijwel alle Nederlandse banken ondersteunen.
+Gebruik je geen automatische [bankkoppeling](/betalingen/bankkoppelingen), dan kun je je transacties toch in TRONVoice krijgen door een bankafschrift te importeren. TRONVoice leest twee formaten: **CAMT.053** (.xml of .zip) en **MT940** (.sta, .940, .swi of .txt).
 
 Eenmaal geïmporteerd gedragen transacties zich precies zoals die van een live koppeling. TRONVoice koppelt ze automatisch aan facturen en de rest letter je handmatig af. Zie [Banktransacties afletteren](/betalingen/afletteren) voor hoe het koppelen werkt.
 
 <Tip>
-  Een automatische Ponto-koppeling houdt je transacties bij zonder handmatige stappen. Gebruik de MT940-import als je bank niet door Ponto wordt ondersteund, of als je liever geen live koppeling geeft.
+  Een automatische Ponto-koppeling houdt je transacties bij zonder handmatige stappen. Importeer zelf een afschrift als je bank niet door Ponto wordt ondersteund, of als je liever geen live koppeling geeft.
 </Tip>
 
 ---
 
-## Een MT940-bestand exporteren bij je bank
+## Een afschrift exporteren bij je bank
 
-Log in op het internetbankieren van je bank en exporteer een afschrift in **MT940**-formaat. De exacte bewoording in het menu verschilt per bank, maar je vindt het meestal onder afschriften, downloads of exports. De meeste Nederlandse banken, zoals ING, Rabobank, ABN AMRO en SNS, bieden een MT940-export.
+Log in op het internetbankieren van je bank en exporteer een afschrift als **CAMT.053** of als **MT940**. De exacte bewoording in het menu verschilt per bank, maar je vindt het meestal onder afschriften, downloads of exports.
+
+Kun je kiezen, neem dan CAMT.053. Dat is het nieuwere formaat. Naam, rekeningnummer en betalingskenmerk staan daarin in aparte velden, zodat TRONVoice ze beter kan uitlezen.
+
+Geeft je bank een zip met meerdere CAMT.053-bestanden, bijvoorbeeld één per dag? Upload dan de hele zip. TRONVoice leest alle bestanden in één keer in als één import.
 
 <Note>
-  TRONVoice accepteert ook MT942- en SWIFT-gestructureerde afschriftbestanden. Het formaat wordt automatisch herkend als je uploadt, je hoeft het dus niet zelf te kiezen.
+  TRONVoice herkent het formaat aan de inhoud van het bestand, je hoeft het dus niet zelf te kiezen. MT942- en SWIFT-gestructureerde afschriften werken ook. Andere XML-bestanden van je bank, zoals CAMT.052 en CAMT.054, zijn geen dagafschrift en worden geweigerd.
 </Note>
 
 ---
@@ -32,8 +36,8 @@ Log in op het internetbankieren van je bank en exporteer een afschrift in **MT94
   <Step title="Kies de administratie">
     Kies de **administratie** waar de transacties bij horen. Heb je maar één administratie, dan is die al voor je geselecteerd.
   </Step>
-  <Step title="Upload het MT940-bestand">
-    Selecteer je MT940-bestand. De maximale bestandsgrootte is **10 MB**.
+  <Step title="Upload het bankafschrift">
+    Selecteer je CAMT.053- of MT940-bestand. De maximale bestandsgrootte is **10 MB**.
   </Step>
   <Step title="Start de import">
     Klik op **Importeren**. TRONVoice leest het bestand uit, importeert de transacties en draait meteen het automatisch koppelen.
@@ -49,7 +53,7 @@ Staat er in het bestand een rekeningnummer dat nog niet in deze administratie vo
 
 Gebruik je de boekhoudmodule, dan koppelt TRONVoice na de import alleen facturen en boeken je boekingsregels alleen als jij het recht **Boeken** hebt in deze administratie. Zonder dat recht worden de transacties wel geïmporteerd, maar blijven ze ongekoppeld open staan. De melding na de import zegt dan hoeveel regels niet automatisch zijn gekoppeld. Iemand met het recht **Boeken** kan ze daarna afletteren. Zonder boekhoudmodule verandert er niets.
 
-Elke transactie in het bestand moet je eigen rekeningnummer hebben (het veld `:25:` in het afschrift). Ontbreekt dat, dan weigert TRONVoice het bestand en wordt er niets geïmporteerd. Exporteer het afschrift dan opnieuw bij je bank.
+Het bestand moet bij elk afschrift je eigen rekeningnummer noemen (in MT940 is dat het veld `:25:`). Ontbreekt dat, dan weigert TRONVoice het bestand en wordt er niets geïmporteerd. Exporteer het afschrift dan opnieuw bij je bank.
 
 Vallen er transacties in een jaar waarvan het jaarrekeningdossier in review staat of akkoord is, dan worden ze wel geïmporteerd, maar krijg je een waarschuwing met het jaar. De cijfers die je accountant heeft nagekeken veranderen dan, en je accountant ziet dat in het dossier. Via een AI-koppeling worden zulke transacties overgeslagen.
 
@@ -68,9 +72,22 @@ Voor elke transactie in het bestand leest en bewaart TRONVoice:
 
 TRONVoice probeert ook een factuurnummer in de omschrijving te vinden, zodat de transactie automatisch gekoppeld kan worden.
 
+Bij een CAMT.053-bestand geldt ook:
+
+- **Alleen geboekte transacties.** Regels die je bank nog niet heeft geboekt, zoals reserveringen, worden overgeslagen. De melding na de import zegt hoeveel dat er zijn.
+- **Een verzamelboeking is één transactie.** Betaal je bijvoorbeeld salarissen in één batch, dan zie je één transactie met het totaalbedrag, net als op je afschrift. In de omschrijving staat hoeveel betalingen erin zitten.
+- **Alleen euro's.** Staat er een rekening of transactie in een andere valuta in, dan weigert TRONVoice het bestand.
+- **Alles of niets.** Is een transactie niet goed te lezen, of klopt één bestand in een zip niet, dan wordt er niets geïmporteerd. Zo blijft je banksaldo kloppen.
+
 ### Bescherming tegen dubbele transacties
 
 Elke import wordt gegroepeerd in een **importbatch**. Voordat TRONVoice een transactie opslaat, controleert het of die al in de administratie staat: dezelfde datum, hetzelfde bedrag, dezelfde richting (binnenkomend of uitgaand) en dezelfde tegenrekening. Verschillen je eigen rekeningnummer, het bankkenmerk of het betalingskenmerk, dan gaat het om een andere betaling. Overeenkomende transacties worden overgeslagen, zodat het importeren van hetzelfde bestand of van overlappende afschriftperiodes geen dubbele transacties oplevert. De samenvatting na de import vertelt hoeveel transacties er al in stonden.
+
+**Van MT940 naar CAMT.053, of andersom?** Dat kan gewoon. Dezelfde betaling ziet er in de twee formaten net anders uit. Daarom vergelijkt TRONVoice dan je eigen rekening, het bedrag, de richting en de boek- of valutadatum. Alleen als beide regels een verschillend IBAN als tegenrekening hebben, gaat het om twee betalingen. Hetzelfde geldt als je een CAMT.053-bestand importeert over een periode die al via je bankkoppeling binnenkwam. De melding na de import zegt hoeveel transacties er al in stonden uit een andere bron.
+
+<Warning>
+  Andersom werkt dat niet bij de bankkoppeling. Een synchronisatie controleert alleen of ze een transactie zelf al eerder heeft opgehaald. Regels uit een geïmporteerd bestand ziet ze niet. Importeer je eerst een afschrift en maak je daarna een bankkoppeling over dezelfde periode, dan kunnen transacties dubbel binnenkomen. Verwijder in dat geval de dubbele regels.
+</Warning>
 
 TRONVoice telt per regel. Betaalt een klant op één dag twee keer hetzelfde bedrag, dan staan er twee gelijke regels in het afschrift. Die worden allebei geïmporteerd. Importeer je dat afschrift later nog een keer, dan worden ze allebei overgeslagen. Heeft een betaling geen kenmerk, dan kijkt TRONVoice ook naar de omschrijving: dezelfde klant die later op de dag nog eens hetzelfde bedrag overmaakt met een andere omschrijving, komt gewoon binnen.
 
@@ -86,11 +103,11 @@ De controle kijkt altijd in de administratie die je bij de import kiest, ook als
 
 ## Importeren via de API
 
-Je kunt een MT940-bestand ook via de TRONVoice API importeren, bijvoorbeeld vanuit een script dat je afschriften per administratie inleest. Je API-sleutel heeft daarvoor het recht **Banktransacties schrijven** nodig. Stuur het bestand naar `POST /bank-transactions/import`. Met `dry_run` zie je eerst wat er geïmporteerd en wat er als dubbel overgeslagen zou worden, zonder dat er iets wordt opgeslagen. Het antwoord bevat een `bestand_sha256`. Stuur die mee bij de echte import, dan weigert TRONVoice de import als het bestand intussen anders is. De dubbele-transactiecontrole en het automatisch koppelen werken hetzelfde als bij een import in de app. Heeft de eigenaar van de API-sleutel het recht **Boeken** niet (met de boekhoudmodule aan), dan worden de transacties ongekoppeld opgeslagen en staat het aantal in `niet_gekoppeld_zonder_recht`. Transacties in een jaar waarvan het jaarrekeningdossier in review staat of akkoord is, worden geïmporteerd en geteld in `in_vastgezet_jaar`, met de jaren in `vastgezette_jaren` en een uitleg in `message`. Alle details staan in de API-documentatie op `/api/docs` in de app.
+Je kunt een CAMT.053- of MT940-bestand ook via de TRONVoice API importeren, bijvoorbeeld vanuit een script dat je afschriften per administratie inleest. Je API-sleutel heeft daarvoor het recht **Banktransacties schrijven** nodig. Stuur het bestand naar `POST /bank-transactions/import`. Een zip stuur je altijd als bestand (`file`), niet als tekst. In `format` zie je welk formaat TRONVoice heeft herkend. Met `dry_run` zie je eerst wat er geïmporteerd en wat er als dubbel overgeslagen zou worden, zonder dat er iets wordt opgeslagen. Het antwoord bevat een `bestand_sha256`. Stuur die mee bij de echte import, dan weigert TRONVoice de import als het bestand intussen anders is. De dubbele-transactiecontrole en het automatisch koppelen werken hetzelfde als bij een import in de app. Heeft de eigenaar van de API-sleutel het recht **Boeken** niet (met de boekhoudmodule aan), dan worden de transacties ongekoppeld opgeslagen en staat het aantal in `niet_gekoppeld_zonder_recht`. Transacties in een jaar waarvan het jaarrekeningdossier in review staat of akkoord is, worden geïmporteerd en geteld in `in_vastgezet_jaar`, met de jaren in `vastgezette_jaren` en een uitleg in `message`. Hoeveel dubbele transacties uit een andere bron kwamen, staat in `dubbel_uit_andere_bron`. Regels die de bank nog niet had geboekt, tellen in `niet_geboekt_overgeslagen`. Alle details staan in de API-documentatie op `/api/docs` in de app.
 
 ## Importeren via een AI-koppeling
 
-Een AI-assistent zoals Claude of ChatGPT kan een MT940-afschrift voor je inlezen. De koppeling heeft daarvoor het recht **Bank: afschriften inlezen** nodig. Hoe dat werkt, lees je bij [AI-koppelingen](/integraties/ai-koppelingen#bankafschriften-inlezen).
+Een AI-assistent zoals Claude of ChatGPT kan een CAMT.053- of MT940-afschrift voor je inlezen. De koppeling heeft daarvoor het recht **Bank: afschriften inlezen** nodig. Hoe dat werkt, lees je bij [AI-koppelingen](/integraties/ai-koppelingen#bankafschriften-inlezen).
 
 ---
 
@@ -117,10 +134,13 @@ Is een transactie uit de import al gekoppeld aan een factuur of geboekt, dan wor
     Zijn er eerder transacties dubbel ingelezen, dan kun je die opsporen via de API: `GET /bank-transactions/duplicates` geeft per groep aan welke regels je houdt en welke je kunt verwijderen. Je houdt altijd alle regels van één import (bij voorkeur die met gekoppelde of verwerkte regels), zodat een echte betaling nooit als dubbel wordt aangemerkt. Regels uit één en hetzelfde bestand gelden nooit als dubbel. Je zoekt per periode van maximaal een jaar. Een gekoppelde transactie kan pas weg als je hem eerst loskoppelt, zodat er geen factuur betaald blijft door een transactie die niet meer bestaat.
   </Accordion>
   <Accordion title="Er zijn geen transacties in het bestand gevonden">
-    Het bestand is misschien geen geldig MT940-afschrift, of het is leeg. Exporteer het afschrift opnieuw bij je bank en controleer of je MT940 hebt gekozen (en niet PDF, CSV of CAMT).
+    Het bestand is misschien geen geldig bankafschrift, of het is leeg. Exporteer het afschrift opnieuw bij je bank en controleer of je CAMT.053 of MT940 hebt gekozen (en niet PDF, CSV, CAMT.052 of CAMT.054).
+  </Accordion>
+  <Accordion title="Mijn zip wordt geweigerd">
+    In de zip mogen alleen CAMT.053-bestanden zitten, dus geen MT940, pdf of andere zip. Een zip met een wachtwoord werkt ook niet. Een zip mag maximaal 400 bestanden bevatten en uitgepakt 30 MB groot zijn. De melding zegt welk bestand in de zip niet klopt. Er is dan niets geïmporteerd.
   </Accordion>
   <Accordion title="Sommige transacties zijn als dubbel overgeslagen">
-    Dat klopt als de afschriftperiode overlapt met een eerdere import. Overgeslagen transacties staan al in TRONVoice, er gaat dus niets verloren.
+    Dat klopt als de afschriftperiode overlapt met een eerdere import, ook als die een ander formaat had, of met je bankkoppeling. Overgeslagen transacties staan al in TRONVoice, er gaat dus niets verloren.
   </Accordion>
   <Accordion title="Een transactie is geïmporteerd zonder tegenpartij of kenmerk">
     Banken vullen het omschrijvingsveld verschillend in, en sommige gegevens zijn niet altijd uit te lezen. De transactie wordt nog steeds geïmporteerd met de datum en het bedrag, je kunt hem handmatig koppelen.
