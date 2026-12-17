@@ -48,7 +48,7 @@ Transacties die het automatisch koppelen niet kon oplossen, blijven op het tabbl
     Klik op **Matchen** bij een transactie op het tabblad **Te verwerken**.
   </Step>
   <Step title="Kies uit de voorgestelde facturen">
-    TRONVoice toont een gerangschikte lijst met waarschijnlijke facturen. Elke suggestie krijgt een score op basis van het factuurnummer in de omschrijving of het kenmerk, het IBAN van de klant dat overeenkomt met de tegenpartij, de klantnaam en hoe goed het bedrag overeenkomt. De sterkste matches staan bovenaan.
+    TRONVoice toont een gerangschikte lijst met waarschijnlijke facturen. Elke suggestie krijgt een score op basis van het factuurnummer in de omschrijving of het kenmerk, het IBAN van de klant dat overeenkomt met de tegenpartij, de klantnaam en hoe goed het bedrag overeenkomt. De sterkste matches staan bovenaan. Historische facturen die volgens de import al betaald zijn, staan onder de openstaande facturen.
   </Step>
   <Step title="Bevestig de koppeling">
     Kies de juiste factuur. Het gekoppelde bedrag staat standaard op het openstaande bedrag van de factuur; pas het aan voor een deelbetaling als dat nodig is. Bevestig om de factuur te koppelen en op betaald te zetten.
@@ -76,6 +76,19 @@ Eén overboeking betaalt vaak meerdere facturen tegelijk. Je kunt één transact
 ### Eén factuur, meerdere transacties
 
 Het omgekeerde werkt ook: een factuur die in termijnen wordt betaald, kun je over meerdere transacties koppelen. Elke transactie dekt een deel van het openstaande bedrag van de factuur, en de factuur wordt pas op betaald gezet zodra het volledige bedrag gedekt is. Tot die tijd staan de transacties onder **Gedeeltelijk verwerkt**.
+
+### Historische facturen
+
+Ook een [geïmporteerde historische factuur](/facturen/import-export) kun je aan een ontvangen transactie koppelen. Je herkent hem aan het label **Historisch**.
+
+- **Openstaande historische factuur.** Koppelen werkt zoals bij elke andere factuur, ook in delen. Stond er in je vorige systeem nog maar een deel open, dan koppel je tot dat bedrag. Dekken de betalingen dat bedrag, dan staat de factuur op betaald, met de datum van de transactie. Koppel je hem los, dan staat hij weer open.
+- **Betaald volgens import.** Was de factuur volgens je importbestand al betaald, dan kun je de banktransactie er alsnog aan koppelen. De status en de betaaldatum blijven zoals ze zijn geïmporteerd, ook na loskoppelen. Deze facturen zie je alleen als het factuurnummer in de omschrijving staat, of als het bedrag precies klopt en het IBAN of de naam van de klant overeenkomt. Met de zoekbalk vind je ze altijd.
+
+Je klant krijgt nooit een betaalbevestiging voor een historische factuur. Automatisch koppelen doet TRONVoice alleen met openstaande historische facturen. Een factuur die in je vorige systeem is vervallen of gecrediteerd en een historische creditfactuur kun je niet koppelen.
+
+<Note>
+  Staat de boekhouding aan, dan hangt de boeking af van de factuurdatum. Bij een factuur van vóór de startdatum van je boekhouding boekt de banktransactie op Debiteuren, zodat de openstaande post uit je beginbalans wordt gesloten. Is de factuur van op of na de startdatum en volgens de import betaald, dan staat die betaling op Kruisposten tot je de banktransactie koppelt. Valt die betaaldatum in een afgesloten boekjaar, dan kun je de factuur niet meer koppelen of loskoppelen.
+</Note>
 
 ---
 
@@ -136,7 +149,7 @@ Is een transactie aan de verkeerde factuur gekoppeld, automatisch of handmatig, 
 - **Eén factuur loskoppelen**: als een transactie aan meerdere facturen is gekoppeld, koppel je er maar één los. Het resterende bedrag komt weer beschikbaar om te koppelen.
 - **Volledig loskoppelen**: maak alle koppelingen in één keer ongedaan en zet de transactie terug naar de niet-gekoppelde staat.
 
-Als je een factuur loskoppelt, wordt de status betaald teruggedraaid, zodat de factuur weer als openstaand wordt getoond. Dat geldt alleen als deze betaling de factuur op betaald had gezet. Heb je de factuur zelf op betaald gezet, of is hij via Mollie betaald, dan blijft hij betaald.
+Als je een factuur loskoppelt, wordt de status betaald teruggedraaid, zodat de factuur weer als openstaand wordt getoond. Dat geldt alleen als deze betaling de factuur op betaald had gezet. Heb je de factuur zelf op betaald gezet, is hij via Mollie betaald of was hij volgens de import al betaald, dan blijft hij betaald.
 
 ---
 
@@ -174,9 +187,9 @@ Zo blijven je factuurstatussen in lijn met wat je bankrekening daadwerkelijk hee
 Werk je met een eigen koppeling of script, dan kun je dit ook via de TRONVoice API doen. Geef je API-sleutel daarvoor het recht **Banktransacties lezen** en/of **Banktransacties schrijven** (onder **Instellingen → API-sleutels**). Je kunt dan:
 
 - banktransacties ophalen en filteren, bijvoorbeeld op status, datum of bedrag
-- een transactie aan een factuur koppelen of weer loskoppelen, ook met een deelbedrag
+- een transactie aan een factuur koppelen of weer loskoppelen, ook met een deelbedrag en ook aan een historische factuur
 - een transactie negeren of terugzetten
-- een factuur op betaald zetten zonder banktransactie, bijvoorbeeld bij een contante betaling (recht **Facturen schrijven**). Met `paid_via` geef je aan hoe het geld binnenkwam: `bank` (standaard), `cash` (contant) of `private` (privé ontvangen). Dat bepaalt waar de boekhouding de betaling boekt.
+- een factuur op betaald zetten zonder banktransactie, bijvoorbeeld bij een contante betaling (recht **Facturen schrijven**). Met `paid_via` geef je aan hoe het geld binnenkwam: `bank` (standaard), `cash` (contant) of `private` (privé ontvangen). Dat bepaalt waar de boekhouding de betaling boekt. Een historische factuur kun je zo niet op betaald zetten: koppel daarvoor de banktransactie.
 
 Let op: met **Banktransacties schrijven** kan een koppeling een factuur op betaald zetten. Je klant krijgt hooguit één betaalbevestiging per factuur per 24 uur, ook als een factuur vaker op betaald en weer open wordt gezet. Een betaling via Mollie of incasso zet je via de API niet terug naar open.
 
