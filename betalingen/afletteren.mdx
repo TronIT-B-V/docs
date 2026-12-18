@@ -86,6 +86,10 @@ Ook een [geïmporteerde historische factuur](/facturen/import-export) kun je aan
 
 Je klant krijgt nooit een betaalbevestiging voor een historische factuur. Automatisch koppelen doet TRONVoice alleen met openstaande historische facturen. Een factuur die in je vorige systeem is vervallen of gecrediteerd en een historische creditfactuur kun je niet koppelen.
 
+**Al afgeletterd als openstaande post.** Heb je de openstaande post van een factuur al met een bankregel afgeletterd onder **Boekhouding → Afletteren**, en importeer je de factuur daarna pas? Dan telt dat bedrag mee als ontvangen. Je koppelt alleen nog wat er van de openstaande post overblijft, en een volledig afgeletterde factuur stelt TRONVoice niet meer voor. Had je vorige systeem die betaling al van het openstaande bedrag afgetrokken, dan trekt TRONVoice hem niet nog een keer af en laat je de aflettering gewoon staan. Hoort de betaling in andere gevallen toch bij de factuur, maak de aflettering dan eerst los. Zoek hem onder **Boekhouding → Afletteren** op factuurnummer en koppel daarna de banktransactie aan de factuur.
+
+**Eerder zelf op betaald gezet.** Een historische factuur die je vroeger met de hand op betaald hebt gezet, zet je op de factuur weer open met **Betaling ongedaan maken**. Daarna komt hij alleen via een gekoppelde banktransactie weer op betaald. De betaalwijze van een historische factuur kun je niet wijzigen.
+
 <Note>
   Staat de boekhouding aan, dan hangt de boeking af van de factuurdatum. Bij een factuur van vóór de startdatum van je boekhouding boekt de banktransactie op Debiteuren, zodat de openstaande post uit je beginbalans wordt gesloten. Is de factuur van op of na de startdatum en volgens de import betaald, dan staat die betaling op Kruisposten tot je de banktransactie koppelt. Valt die betaaldatum in een afgesloten boekjaar, dan kun je de factuur niet meer koppelen of loskoppelen.
 </Note>
